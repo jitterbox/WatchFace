@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+    <Scene>
+        <!-- Date: day abbreviation + day number, top 1/3, centered -->
+        <PartText x="75" y="70" width="300" height="40">
+            <Text align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="18" color="#FFFFFF">
+                    <Upper>
+                        <Template>%s %d
+                            <Parameter expression="[DAY_OF_WEEK_S]" />
+                            <Parameter expression="[DAY_OF_MONTH]" />
+                        </Template>
+                    </Upper>
+                </Font>
+            </Text>
+        </PartText>
+        <!-- Digital time with Oi font, slightly oversized, ~20% bulge via scaleY -->
+        <Group x="0" y="150" width="450" height="150" pivotX="0.5" pivotY="0.5"
+               scaleX="1.0" scaleY="1.2">
+            <DigitalClock x="25" y="0" width="400" height="120">
+                <TimeText x="0" y="0" width="400" height="120" format="hh:mm"
+                    hourFormat="SYNC_TO_DEVICE">
+                    <Font family="oi" size="56" color="#FFFFFF" />
+                </TimeText>
+            </DigitalClock>
+        </Group>
+    </Scene>
+</WatchFace>
