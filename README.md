@@ -12,6 +12,27 @@ A Watch Face Format (WFF) watch face for Wear OS (e.g. Pixel Watch 4) with:
 - **Android SDK** with Wear OS / API 35+ (or open in Android Studio to use bundled SDK)
 - **Android Studio** (recommended) for WFF validation and run configurations
 
+### Ubuntu 25.10: install JDK and Android SDK
+
+From the project root:
+
+1. **Install JDK, adb, unzip, curl (requires sudo):**
+   ```bash
+   sudo ./scripts/install-ubuntu-deps.sh
+   ```
+
+2. **Install Android SDK under `$HOME/Android/Sdk` (no sudo):**
+   ```bash
+   ./scripts/setup-android-sdk.sh
+   ```
+
+3. **Set environment and build** (add to `~/.zshrc` for zsh, or `~/.bashrc`; or run before building):
+   ```bash
+   export ANDROID_HOME="$HOME/Android/Sdk"
+   export PATH="$PATH:$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools"
+   ./gradlew assembleDebug
+   ```
+
 ## Project layout
 
 - `app/src/main/res/raw/watchface.xml` – WFF definition (date + digital clock + bulge)
@@ -33,10 +54,17 @@ From the project root, with JDK and (if needed) `ANDROID_HOME` set:
 
 ## Validation before publishing
 
-1. **WFF validation** – Use Android Studio’s built-in WFF validation on `res/raw/watchface.xml`.
-2. **Memory / Play checks** – Run the [google/watchface](https://github.com/google/watchface) tools:
-   - XML validator: `third_party/wff`
-   - Memory footprint / play-validations: run against the built **AAB** (see [play-validations](https://github.com/google/watchface/tree/main/play-validations)).
+1. **WFF validation** (same as Android Studio’s built-in WFF checks):
+   ```bash
+   ./scripts/verify-wff.sh
+   ```
+   Uses the [google/watchface](https://github.com/google/watchface) validator; on first run it builds and caches the validator in `.cache/`. Or open the project in **Android Studio** and use its WFF validation on `res/raw/watchface.xml`.
+2. **Memory footprint** (Play-style check on the release AAB):
+   ```bash
+   ./gradlew bundleRelease
+   ./scripts/run-memory-footprint.sh
+   ```
+   Builds the [memory-footprint](https://github.com/google/watchface/tree/main/play-validations) tool from google/watchface and runs it. Optional: pass a path to another AAB as the first argument.
 
 ## Publish
 

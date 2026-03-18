@@ -1,4 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="watch_face_name">Oi Digital</string>
+    <string name="theme_display_name">Theme color</string>
+    <string name="theme_white">White</string>
+    <string name="theme_light_blue">Light blue</string>
+    <string name="theme_mint">Mint</string>
+    <string name="theme_peach">Peach</string>
+    <string name="theme_lavender">Lavender</string>
 </resources>

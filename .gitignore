@@ -32,3 +32,6 @@ google-services.json
 
 # Profiling
 *.hprof
+
+# WFF validator cache
+.cache/

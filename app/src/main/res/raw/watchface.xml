@@ -1,26 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <WatchFace width="450" height="450">
+    <UserConfigurations>
+        <ColorConfiguration id="accentColor"
+            displayName="@string/theme_display_name"
+            defaultValue="white">
+            <ColorOption id="white" displayName="@string/theme_white"
+                colors="#FFFFFFFF" />
+            <ColorOption id="light_blue" displayName="@string/theme_light_blue"
+                colors="#FF90CAF9" />
+            <ColorOption id="mint" displayName="@string/theme_mint"
+                colors="#FFA5D6A7" />
+            <ColorOption id="peach" displayName="@string/theme_peach"
+                colors="#FFFFAB91" />
+            <ColorOption id="lavender" displayName="@string/theme_lavender"
+                colors="#FFCE93D8" />
+        </ColorConfiguration>
+    </UserConfigurations>
     <Scene>
         <!-- Date: day abbreviation + day number, top 1/3, centered -->
-        <PartText x="75" y="70" width="300" height="40">
+        <PartText x="25" y="50" width="400" height="80">
             <Text align="CENTER">
-                <Font family="SYNC_TO_DEVICE" size="18" color="#FFFFFF">
+                <Font family="rubik_microbe" size="36"
+                    color="[CONFIGURATION.accentColor]">
                     <Upper>
                         <Template>%s %d
                             <Parameter expression="[DAY_OF_WEEK_S]" />
-                            <Parameter expression="[DAY_OF_MONTH]" />
+                            <Parameter expression="[DAY]" />
                         </Template>
                     </Upper>
                 </Font>
             </Text>
         </PartText>
-        <!-- Digital time with Oi font, slightly oversized, ~20% bulge via scaleY -->
-        <Group x="0" y="150" width="450" height="150" pivotX="0.5" pivotY="0.5"
-               scaleX="1.0" scaleY="1.2">
-            <DigitalClock x="25" y="0" width="400" height="120">
-                <TimeText x="0" y="0" width="400" height="120" format="hh:mm"
+        <!-- Digital time: Rubik Microbe (size 180). -->
+        <Group name="timeBulge" x="0" y="25" width="450" height="400"
+               pivotX="0.5" pivotY="0.5" scaleX="1.0" scaleY="1.2">
+            <DigitalClock x="0" y="0" width="450" height="400">
+                <TimeText x="0" y="0" width="450" height="400" format="hh:mm"
                     hourFormat="SYNC_TO_DEVICE">
-                    <Font family="oi" size="56" color="#FFFFFF" />
+                    <Font family="rubik_microbe" size="180"
+                        color="[CONFIGURATION.accentColor]" />
                 </TimeText>
             </DigitalClock>
         </Group>
